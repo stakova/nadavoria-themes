@@ -350,5 +350,13 @@ THEMES.push({
     el('path',{d:d+`M0 0H${w}M0 -1.5H${w}`,stroke:GOLD,'stroke-width':1.6,fill:'none','clip-path':'url(#atlas-bar)'},g);
     const s=el('path',{d:star(0,0,10,8,.38),fill:'#ffe7ab',stroke:'#141e42','stroke-width':1.2},g);
     return t=>{c.setAttribute('width',f(1+w*t));s.setAttribute('transform',`translate(${f(w*t)} -.7)`)}
-  }
+  },
+  fader(g,h){ // a meridian on which a star rises and sets
+    const m=h/2;let d='';for(let i=0;i<=24;i++){const l=i%12?i%3?3.5:5.5:9;d+=`M${-l} ${h*i/24}H${l}`}
+    el('path',{d:d+`M0 0V${h}`,stroke:'#847f7b','stroke-width':.9,fill:'none'},g);
+    const c=el('rect',{x:-10,width:20},el('clipPath',{id:'atlas-fader'},el('defs',{},g)));
+    el('path',{d:d+`M-.8 0V${h}M.8 0V${h}`,stroke:GOLD,'stroke-width':1.6,fill:'none','clip-path':'url(#atlas-fader)'},g);
+    el('circle',{cy:m,r:3.2,fill:'#141e42',stroke:GOLD,'stroke-width':1.2},g);
+    const s=el('path',{d:star(0,0,12,8,.42),fill:'#ffe7ab',stroke:'#141e42','stroke-width':1.2},g);
+    return t=>{const y=+(h*(1-t)).toFixed(2);c.setAttribute('y',Math.min(y,m)-.5);c.setAttribute('height',Math.abs(y-m)+1);s.setAttribute('transform',`translate(0 ${y})`)}}
 })})()

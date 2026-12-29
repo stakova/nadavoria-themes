@@ -182,5 +182,18 @@ bar(g,w){
   el('path',{...o,stroke:DEEP,'stroke-width':6.5},done);el('path',{...o,stroke:INDIGO,'stroke-width':3.6},done);el('path',{d:ply,stroke:'#a9c0d8','stroke-width':.9},done);
   const bead=el('path',{d:'M0 -10C2 -5 5.500 -3 5.500 1.200A5.500 5.500 0 0 1 -5.500 1.200C-5.500 -3 -2 -5 0 -10Z',fill:DEEP,stroke:'#faf2e0','stroke-width':1.5},g);
   return t=>{const x=n(w*t);r.setAttribute('width',6+x);bead.setAttribute('transform',`translate(${x} ${n(y(x))})`)}
-}
+},
+  fader(g,h){ // a hanging thread: from its middle it takes up the indigo as far as the kawung goes
+    const m=h/2,x=y=>+(.9*Math.sin(y/19)).toFixed(1),o={fill:'none','stroke-linecap':'round'};
+    let d='',ply='';for(let y=0;y<=h;y+=6){d+=(d?'L':'M')+x(y)+' '+y;if(y)ply+=`M${(x(y)-2.2).toFixed(1)} ${y-1.5}l4.4 -3`}
+    const thread=(p,dark,light,twist)=>{el('path',{...o,d,stroke:dark,'stroke-width':6.5},p);el('path',{...o,d,stroke:light,'stroke-width':4},p);el('path',{d:ply,stroke:twist,'stroke-width':.9},p)};
+    thread(g,'#8b6a44','#f0e2c4','#a98a60');
+    const c=el('rect',{x:-9,width:18},el('clipPath',{id:'batik-fader'},el('defs',{},g)));
+    thread(el('g',{'clip-path':'url(#batik-fader)'},g),DEEP,INDIGO,'#a9c0d8');
+    el('path',{d:`M-9 ${m}h5M4 ${m}h5`,stroke:SOGA,'stroke-width':1.5},g);
+    const k=el('g',{},g),four=f=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([a,b])=>f((u,v)=>a*u+' '+b*v)).join('');
+    el('circle',{r:11,fill:DEEP,stroke:'#faf2e0','stroke-width':1.6},k);
+    el('path',{d:four(q=>`M${q(1.4,1.4)}C${q(1.6,5)} ${q(4,7.8)} ${q(6.7,6.7)}C${q(7.8,4)} ${q(5,1.6)} ${q(1.4,1.4)}Z`),fill:'#faf2e0'},k);
+    el('path',{d:four(q=>`M${q(3.2,3.2)}L${q(5.2,5.2)}`),stroke:SOGA,'stroke-width':1.2,'stroke-linecap':'round'},k);
+    return t=>{const y=+(h*(1-t)).toFixed(2);c.setAttribute('y',Math.min(y,m));c.setAttribute('height',Math.max(.1,Math.abs(y-m)));k.setAttribute('transform',`translate(${x(y)} ${y})`)}}
 })})()

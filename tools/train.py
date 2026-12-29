@@ -279,6 +279,8 @@ def city():
 CARRIAGE = "............|.oooooooooo.|osssssssssso|obbbbbbbbbbo|obwwbwwbwwbo|obwwbwwbwwbo|obbbbbbbbbbo|occcccccccco|oBBBBBBBBBBo|.oGgooooGgo.|.oggo..oggo.|..oo....oo.."
 ENGINE = ".........oooo.|ooooooo..osso.|osssssso.orro.|.owwwroooorro.|.owwwroLLLLLLo|orrrrrorrrrryo|orrrrrorrrrryo|oRRRRRRRRRRRRo|oooooooooooooo|.oGgoGgoGgorro|.oggoggoggorro|..oo.oo.oo.oo."
 STATION = "....oooo....|...oyyyyo...|...oyccyo...|.oooooooooo.|occcccccccco|orrrrrrrrrro|occcccccccco|.oooooooooo.|....osso....|....osso....|...ossSSo...|..osssSSSo.."
+# The point of an equalizer's band: a signal.
+SIGNAL = "...oooooo...|..osssssso..|.osorrrroso.|osorLLrrroso|osrLcLrrrRso|osrLLrrrrRso|osrrrrrrrRso|osrrrrrrRRso|osorrrrRRoso|.osoRRRRoso.|..osssssso..|...oooooo..."
 SPRITES = ["00000000", "080c1e", "d8434a", "ff7d6b", "93293a", "4a78c4", "2f4f94", "ffd166", "f4eeda", "93a3c8", "5b6a92", "36416a",
            "5a4550", "3f3040", "26305a", "46527c"]
 KEY = {".": 0, "o": 1, "r": 2, "L": 3, "R": 4, "b": 5, "B": 6, "w": 7, "y": 7, "c": 8, "s": 9, "S": 10, "G": 9, "g": 11}
@@ -305,6 +307,7 @@ def sprites():
         put(i * 36 + 11, carriage)
         put(i * 36 + 22, engine)
     put(108, STATION)
+    put(120, SIGNAL)
 
     # The track: rail, sleepers, and stones that thin out into the panel.
     for x in range(W):

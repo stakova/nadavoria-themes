@@ -2,7 +2,7 @@
 <style>body{margin:0;background:#1b1a1f}svg{display:block}</style><body>
 <script>
 // What the themes draw with. `record.py` puts one in, and opens the page to picture it or to record it.
-// A theme has `bar`, and `panel`, `float`, and either `scene`, which changes with the song, or `ground`, which stands still.
+// A theme has `bar`, `fader`, and `panel`, `float`, and either `scene`, which changes with the song, or `ground`, which stands still.
 const NS='http://www.w3.org/2000/svg',THEMES=[],STEPS=3840;
 // el('circle',{cx:1},parent) makes an SVG element and returns it.
 function el(n,a={},p,text){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(text!=null)e.textContent=text;if(p)p.append(e);return e}
@@ -157,6 +157,7 @@ function recording(){
   const still=k=>{if(th[k]){const g=el('g',{},s);th[k](g);r[k]=record(g,()=>{})}};
   if(th.scene){const g=el('g',{},s);r.scene=record(g,th.scene(g))}
   const b=el('g',{},s);r.bar=record(b,th.bar(b,440));
+  if(th.fader){const g=el('g',{},s);r.fader=record(g,th.fader(g,168))}
   ['panel','ground','float'].forEach(still);
   r.clips=[];for(let i=0;i<clips.length;i++){const c=document.getElementById(clips[i]);if(c.getAttribute('clipPathUnits')=='objectBoundingBox')throw'clipPathUnits';
     if(c.hasAttribute('transform'))throw clips[i]+': put the transform on its shapes';

@@ -78,6 +78,7 @@ the newest release here, so each release holds `index.json` and the `.theme` and
 | `ground(g)` | 3840 x 2160 | Behind the page. Its lower right corner lies in the window's. |
 | `panel(g)` | 2600 x 112 | The player. `y` goes from -24 to 88; what is above 0 rises over its edge. |
 | `bar(g, w)` | `w` long | The progress line. Returns a function that gets the place in the song, 0 to 1. |
+| `fader(g, h)` | 44 x `h` | A band of the equalizer, upright: `x` goes from -22 to 22, and what is drawn may go 12 over `h` and 12 over 0. Returns a function that gets its place, 0 (the lowest, at `h`) to 1; .5 changes nothing. |
 | `float(g)` | 1200 x 600 | The floating lyrics. Its lower edge lies on the window's. |
 
 One unit is one pixel at 100 % scaling. Nothing is stretched: of `panel` and `float` the left half is shown from the left
@@ -101,7 +102,7 @@ The build ends with an error, and says where, if one of these is broken:
 - Only `g`, `path`, `circle`, `ellipse`, `rect`, `line`, `polyline` and `polygon` are used, with clip paths, and gradients
   in `userSpaceOnUse`. There are no masks, filters, blend modes or text.
 - Nothing lies further than 10,000 units from the origin.
-- The app guesses how long a drawing takes to paint at its own size: at most 20 ms for `bar`, 160 ms for `panel` and 350 ms
+- The app guesses how long a drawing takes to paint at its own size: at most 20 ms each for `bar` and `fader`, 160 ms for `panel` and 350 ms
   for `float`. Many large shapes over each other, and see-through or clipped ones, cost the most.
 - `ground` and `scene` may take 20 seconds by the same guess. A shape has at most 100,000 points, a drawing at most 20,000
   dashes, and a gradient at most 16 colours.

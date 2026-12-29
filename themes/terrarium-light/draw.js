@@ -78,6 +78,21 @@ THEMES.push({
     return t=>{const x=+(w*t).toFixed(2);cut.setAttribute('width',x+4);tip.setAttribute('transform',`translate(${x} ${n(y(x))})`);
       for(const o of leaves)o.e.setAttribute('transform',`translate(${o.x} ${o.y}) scale(${soft((x-o.x)/26)*o.long})`)}},
 
+  fader(g,h){ // a stem on which leaves open as far as a ladybird has walked from its middle
+    const m=h/2,soft=v=>(v=clamp(v),v*v*(3-2*v)),x=y=>+(1.4*Math.sin(y/21)).toFixed(1),o={fill:'none','stroke-linecap':'round'};
+    let d='',buds='';for(let y=0;y<=h;y+=6)d+=(d?'L':'M')+x(y)+' '+y;
+    const c=el('rect',{x:-9,width:18},el('clipPath',{id:'terrarium-fader'},el('defs',{},g))),stem=el('path',{...o,d,stroke:'#bccbb0','stroke-width':3},g),leaves=[];
+    for(let i=0;i<12;i++){const far=7+14*(i>>1),up=i%2?1:-1,y=m+up*far,side=(i>>1)%2?1:-1;buds+=`M${x(y)} ${y}l${4*side} ${4*up}`;leaves.push({y,far,up,side})}
+    stem.setAttribute('d',d+buds);
+    for(const l of leaves){l.e=el('g',{},g);el('path',{d:'M0 0C8 1 14 7 14 14C6 15 0 9 0 0Z',fill:'#5d8a46'},l.e);el('path',{d:'M0 0C8 1 14 7 14 14Z',fill:'#7ea75c'},l.e)}
+    el('path',{...o,d,stroke:'#4b7539','stroke-width':3.2,'clip-path':'url(#terrarium-fader)'},g);
+    const b=el('g',{},g);el('path',{d:'M-2 -9L-5 -11.5M2 -9L5 -11.5',...o,stroke:'#2b2620','stroke-width':1.2},b);
+    el('path',{d:'M0 -10.5C6 -10.5 9 -5 9 0C9 6 5 10 0 10S-9 6 -9 0C-9 -5 -6 -10.5 0 -10.5Z',fill:'#b5391f',stroke:'#f8f9f1','stroke-width':1.4},b);
+    el('path',{d:'M-6.2 -5.8C-4.8 -8.8 -2.6 -9.8 0 -9.8S4.8 -8.8 6.2 -5.8C3 -4 -3 -4 -6.2 -5.8Z',fill:'#2b2620'},b);el('path',{d:'M0 -5V9.3',stroke:'#2b2620','stroke-width':1.1},b);
+    el('path',{d:'M-4.6 -1.4h.1M4.6 -1.4h.1M-4 4.4h.1M4 4.4h.1',...o,stroke:'#2b2620','stroke-width':3.4},b);
+    return t=>{const y=+(h*(1-t)).toFixed(2),up=y>m?1:-1,far=Math.abs(y-m);c.setAttribute('y',Math.min(y,m));c.setAttribute('height',Math.max(.1,far));b.setAttribute('transform',`translate(${x(y)} ${y})`);
+      for(const l of leaves)l.e.setAttribute('transform',`translate(${x(l.y)} ${l.y}) scale(${(l.side*soft(l.up==up?(far-l.far)/14:0)*.85).toFixed(3)} ${(l.up*soft(l.up==up?(far-l.far)/14:0)*.85).toFixed(3)})`)}},
+
   // 1200 x 600 from the window's lower edge: a jar. All but the outer 12 lies under words, and the window may be as
   // high as its screen, so everything at the sides goes on up to `top`.
   float(g){

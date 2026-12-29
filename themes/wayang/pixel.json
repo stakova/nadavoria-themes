@@ -1,5 +1,6 @@
 {
   "walker": 12,
   "goal": true,
+  "knob": true,
   "fine": 2
 }

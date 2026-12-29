@@ -1,7 +1,7 @@
 """Draws the art of the theme Wayang: `python wayang.py [preview folder]`.
 
 scene.px    the lamp-lit cloth and the shadows on it, 640 x 360
-sprites.px  the puppet (24 x 24: two steps, at rest), the gunungan and, from row 24, the border; 640 x 40
+sprites.px  the puppet (24 x 24: two steps, at rest), the gunungan, a lamp and, from row 24, the border; 640 x 40
 """
 import math, random
 
@@ -263,6 +263,15 @@ MOUNTAIN = """
 ....######.gg.######....|.....######gg######.....|.....#####rrrr#####.....|......##rrrrrrrr##......|
 ......###r#gg#r###......|.....##g#r#gg#r#g##.....|.....##g#r#gg#r#g##.....|.....##############.....|
 """
+# The point of an equalizer's band: blencong, the lamp behind which the puppets are played.
+LAMP = """
+...........##...........|..........#gg#..........|..........#gg#..........|.........#gyyg#.........|
+.........#gyyg#.........|........#gyyyyg#........|........#gyyyyg#........|........#gyrryg#........|
+.........#grrg#.........|..........####..........|....################....|..##gggggggggggggggg##..|
+.#ggyyggggyyyyggggyygg#.|.#rrggrrrrggggrrrrggrr#.|..#rrrrrrrrrrrrrrrrrr#..|...#rrggrrrrrrrrggrr#...|
+....##rrrrggggrrrr##....|......##rrrrrrrr##......|........##gggg##........|.........#rrrr#.........|
+........#gggggg#........|........########........|........................|........................|
+"""
 BORDER = """
 .......##.......|......#yy#......|.....#grrg#.....|....#gryyrg#....|#..#grryyrrg#..#|g##grrrggrrrg##g|
 ################|gygygygygygygygy|################|ggrrrrggggrrrrgg|rggrrggrrggrrggr|yrg##gryyrg##gry|
@@ -304,7 +313,7 @@ def step(low, bow, feet, back, front):
 
 def sprites():
     px = [[0] * W for _ in range(24)] + [r * (W // 16) for r in rows(BORDER)]
-    for i, art in enumerate([*(step(*s) for s in STEPS), rows(MOUNTAIN)]):
+    for i, art in enumerate([*(step(*s) for s in STEPS), rows(MOUNTAIN), rows(LAMP)]):
         for y in range(24):
             px[y][i * 24:i * 24 + 24] = art[y]
     assert all(len(r) == W for r in px)

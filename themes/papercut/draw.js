@@ -213,5 +213,18 @@ THEMES.push({
     const c=el('rect',{x:0,y:-20,height:32},el('clipPath',{id:'papercut-bar'},el('defs',{},g)));
     el('path',{d,fill:'#d9c0ac'},g);el('path',{d,fill:'#a5321f','clip-path':'url(#papercut-bar)'},g);
     const b=el('g',{},g),s=el('g',{transform:'scale(.27)'},b);boat(s,'#a5321f','#7d2118','#35253d','#8a6a78');
-    return t=>{const x=+(w*t).toFixed(2);c.setAttribute('width',x);b.setAttribute('transform',`translate(${x} 0)`)}}
+    return t=>{const x=+(w*t).toFixed(2);c.setAttribute('width',x);b.setAttribute('transform',`translate(${x} 0)`)}},
+  fader(g,h){ // a slit in the sheet, in which the sun rises and sets and leaves a wave behind
+    const m=h/2,c=el('rect',{x:-9,width:18},el('clipPath',{id:'papercut-fader'},el('defs',{},g)));
+    let wave=`M0 -7`;for(let y=-7;y<h+7;y+=14)wave+='c4 2.4 4 4.6 0 7c-4 2.4 -4 4.6 0 7';
+    const slit=`M-4.5 0a4.5 4.5 0 0 1 9 0V${h}a4.5 4.5 0 0 1 -9 0Z`;
+    el('path',{d:slit,fill:'#e3c3b1'},g);el('path',{d:`M-4.5 ${h}V0a4.5 4.5 0 0 1 9 0`,fill:'none',stroke:'#3a1a38','stroke-opacity':.22,'stroke-width':1.2},g);
+    el('path',{d:`M4.5 0V${h}a4.5 4.5 0 0 1 -9 0`,fill:'none',stroke:'#fffaf3','stroke-width':1.2},g);el('path',{d:`M-9 ${m}h18`,stroke:'#7d2118','stroke-opacity':.5,'stroke-width':1.2},g);
+    el('path',{d:wave,fill:'none',stroke:'#a5321f','stroke-width':4,'clip-path':'url(#papercut-fader)'},g);
+    const sun=el('g',{},g),at=(i,r)=>(r*Math.cos(i*Math.PI/16)).toFixed(1)+' '+(r*Math.sin(i*Math.PI/16)).toFixed(1);
+    let rim='',pleat='';for(let i=0;i<32;i+=2){rim+=(i?'L':'M')+at(i,11.5)+'L'+at(i+1,9.8);pleat+=`M0 0L${at(i,11.5)}L${at(i+1,9.8)}Z`}
+    [[5,.1],[2.4,.14]].forEach(([w,o])=>el('path',{d:rim+'Z',fill:'none',stroke:'#3a1a38','stroke-opacity':o,'stroke-width':w},sun));
+    el('path',{d:rim+'Z',fill:'#ee7a5f'},sun);el('path',{d:pleat,fill:'#7a1c1c','fill-opacity':.16},sun);
+    el('circle',{r:7,cy:.6,fill:'#5a1024','fill-opacity':.18},sun);el('circle',{r:6.4,fill:'#f8a986',stroke:'#fff','stroke-width':.8,'stroke-opacity':.7},sun);
+    return t=>{const y=+(h*(1-t)).toFixed(2);c.setAttribute('y',Math.min(y,m));c.setAttribute('height',Math.max(.1,Math.abs(y-m)));sun.setAttribute('transform',`translate(0 ${y})`)}}
 })})()

@@ -94,6 +94,13 @@ THEMES.push({
     const done=line(g,'M0 0',YELLOW,3),tip=fill(g,'M0 0l-10 -4.5v9zM-.6 -9H.6V7H-.6Z',YELLOW);
     return t=>{const x=+(w*t).toFixed(2);done.setAttribute('d',`M0 0H${Math.max(0,x-6)}`);tip.setAttribute('transform',`translate(${x} 0) scale(${Math.min(1,x/10)} 1)`)}},
 
+  fader(g,h){ // a scale along which a cursor slides
+    const m=h/2;let d='';for(let i=0;i<=8;i++){const y=h*i/8,l=i%4?4:8;d+=`M${-l} ${y}H${l}`}
+    el('path',{d:d+`M0 0V${h}`,stroke:'#82a4c3',fill:'none'},g);
+    const done=el('path',{stroke:YELLOW,'stroke-width':3},g),k=el('g',{},g);
+    el('path',{d:'M-13 -7H13V7H-13Z',fill:GROUND,stroke:YELLOW,'stroke-width':1.6},k);el('path',{d:'M-13 0H-4M4 0H13M-1.5 0H1.5M-19 -3L-14.5 0L-19 3ZM19 -3L14.5 0L19 3Z',fill:YELLOW,stroke:YELLOW,'stroke-width':1.2},k);
+    return t=>{const y=+(h*(1-t)).toFixed(2);done.setAttribute('d',`M0 ${m}V${y}`);k.setAttribute('transform',`translate(0 ${y})`)}},
+
   // 1200 x 600 from the window's lower edge: a sheet with its border. All but the outer 12 lies under words, and
   // the window may be as high as its screen, so everything at the sides goes on up to `top`.
   float(g){
